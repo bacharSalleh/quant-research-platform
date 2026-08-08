@@ -1,0 +1,47 @@
+[project]
+name = "quant-research-platform"
+version = "0.1.0"
+description = "Python infrastructure for quantitative research and systematic trading."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "duckdb>=1.4,<2",
+    "numpy>=2.3,<3",
+    "polars>=1.33,<2",
+    "pydantic>=2.11,<3",
+    "rich>=15,<16",
+    "scipy>=1.16,<2",
+    "structlog>=26.1,<27",
+    "typer>=0.16,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.138,<7",
+    "pyright>=1.1.404,<2",
+    "pytest>=8.4,<10",
+    "pytest-cov>=6.2,<8",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
